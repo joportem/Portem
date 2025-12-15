@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Enterprise Architecture | Integrated System</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-layer-group"></i></div>
+            <div class="brand-text">NGO Nexus</div>
+        </div>
+        
+        <div class="nav-label">Main Menu</div>
+        <ul class="nav-links">
+            <li><a onclick="showSection('dashboard')" class="active" id="nav-dashboard"><i class="fas fa-grid-2"></i><span>Dashboard</span></a></li>
+            <li><a onclick="showSection('brs')" id="nav-brs"><i class="fas fa-users"></i><span>Beneficiaries (BRS)</span></a></li>
+            <li><a onclick="showSection('dts')" id="nav-dts"><i class="fas fa-hand-holding-dollar"></i><span>Donations (DTS)</span></a></li>
+            <li><a onclick="showSection('mne')" id="nav-mne"><i class="fas fa-chart-pie"></i><span>Projects (M&E)</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-details">
+                    <span class="name">SysAdmin</span>
+                    <span class="role">Enterprise Arch.</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="fade-in">
+            <header>
+                <div class="header-text">
+                    <h1>Executive Overview</h1>
+                    <p>Real-time data aggregation from BRS, DTS, and M&E systems.</p>
+                </div>
+                <div class="date-badge" id="current-date"></div>
+            </header>
+            
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3>Beneficiaries</h3>
+                        <div class="number" id="dash-total-beneficiaries">0</div>
+                        <small>Registered in BRS</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-green"><i class="fas fa-wallet"></i></div>
+                    <div class="stat-info">
+                        <h3>Funds Raised</h3>
+                        <div class="number" id="dash-total-donations">$0</div>
+                        <small>Tracked in DTS</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple"><i class="fas fa-project-diagram"></i></div>
+                    <div class="stat-info">
+                        <h3>Active Projects</h3>
+                        <div class="number" id="dash-active-projects">0</div>
+                        <small>Monitored in M&E</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-orange"><i class="fas fa-shield-alt"></i></div>
+                    <div class="stat-info">
+                        <h3>Data Integrity</h3>
+                        <div class="number" id="dash-impact">98%</div>
+                        <small>System Health</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-history"></i> Recent System Activity</h3>
+                </div>
+                <div class="table-responsive">
+                    <table id="recent-activity-table">
+                        <thead>
+                            <tr>
+                                <th>Source System</th>
+                                <th>Description</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activity-log">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRS SECTION -->
+        <section id="brs" class="hidden fade-in">
+            <header>
+                <div class="header-text">
+                    <h1>Beneficiary Registry System</h1>
+                    <p class="tagline">Single Source of Truth for Beneficiary Data</p>
+                </div>
+            </header>
+
+            <div class="split-view">
+                <div class="form-card">
+                    <h3>Register Beneficiary</h3>
+                    <form id="brs-form">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="b-name" required placeholder="e.g. Maria Clara">
+                        </div>
+                        <div class="input-group">
+                            <label>Date of Birth</label>
+                            <input type="date" id="b-dob" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Address</label>
+                            <input type="text" id="b-address" required placeholder="Barangay, City">
+                        </div>
+                        <div class="input-group">
+                            <label>Supporting Document</label>
+                            <div class="file-upload">
+                                <input type="file" id="b-doc">
+                                <span><i class="fas fa-cloud-upload-alt"></i> Upload ID</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">
+                            <i class="fas fa-check-circle"></i> Verify & Register
+                        </button>
+                    </form>
+                </div>
+
+                <div class="table-card">
+                    <div class="card-header-actions">
+                        <h3>Master List</h3>
+                        <button class="btn btn-sm btn-outline"><i class="fas fa-filter"></i> Filter</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                    <th>Projects</th>
+                                </tr>
+                            </thead>
+                            <tbody id="beneficiary-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DTS SECTION -->
+        <section id="dts" class="hidden fade-in">
+            <header>
+                <div class="header-text">
+                    <h1>Donation Tracking System</h1>
+                    <p class="tagline">Transparent & Accountable Fund Management</p>
+                </div>
+            </header>
+
+            <div class="split-view">
+                <div class="form-card">
+                    <h3>Log New Donation</h3>
+                    <form id="dts-form">
+                        <div class="input-group">
+                            <label>Donor Organization/Name</label>
+                            <input type="text" id="d-donor" required placeholder="e.g. Global Aid Foundation">
+                        </div>
+                        <div class="input-group">
+                            <label>Amount (PHP)</label>
+                            <input type="number" id="d-amount" required placeholder="0.00">
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Type</label>
+                                <select id="d-type">
+                                    <option value="Unrestricted">Unrestricted</option>
+                                    <option value="Restricted">Restricted</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Allocate To</label>
+                                <select id="d-project-select" required>
+                                    <option value="">Select Project...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success full-width">
+                            <i class="fas fa-file-invoice-dollar"></i> Record Transaction
+                        </button>
+                    </form>
+                </div>
+
+                <div class="table-card">
+                    <div class="card-header-actions">
+                        <h3>Financial Ledger</h3>
+                        <span class="badge badge-neutral">Real-Time</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ref ID</th>
+                                    <th>Donor</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Allocation</th>
+                                </tr>
+                            </thead>
+                            <tbody id="donation-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- M&E SECTION -->
+        <section id="mne" class="hidden fade-in">
+            <header>
+                <div class="header-text">
+                    <h1>Project M&E System</h1>
+                    <p class="tagline">Data-Driven Insights & Impact Assessment</p>
+                </div>
+            </header>
+
+            <div class="dashboard-grid" style="grid-template-columns: 1fr 2fr;">
+                <div class="form-card">
+                    <h3>Initialize Project</h3>
+                    <form id="project-form">
+                        <div class="input-group">
+                            <label>Project Title</label>
+                            <input type="text" id="p-name" required placeholder="e.g. Typhoon Relief">
+                        </div>
+                        <div class="input-group">
+                            <label>Current Status</label>
+                            <select id="p-status">
+                                <option value="Planning">Planning Phase</option>
+                                <option value="Active">Implementation</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Create Project</button>
+                    </form>
+
+                    <div class="divider"><span>Integration Hub</span></div>
+
+                    <div class="integration-box">
+                        <h4><i class="fas fa-link"></i> Link Beneficiary</h4>
+                        <p class="small-text">Assign verified BRS records to Active Projects.</p>
+                        <form id="link-form">
+                            <div class="input-group">
+                                <select id="link-project-select" required></select>
+                            </div>
+                            <div class="input-group">
+                                <select id="link-beneficiary-select" required></select>
+                            </div>
+                            <button type="submit" class="btn btn-warning full-width">Assign Record</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="card-header-actions">
+                        <h3>Project Portfolio</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Project Name</th>
+                                    <th>Status</th>
+                                    <th>Budget</th>
+                                    <th>Beneficiaries</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="project-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MODERN MODAL -->
+    <div id="project-modal" class="modal hidden">
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Project Details</h2>
+                <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- Dynamic Content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Close</button>
+                <button class="btn btn-primary" onclick="showNotification('Report Generated Successfully!', 'success')">Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION CONTAINER -->
+    <div id="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
